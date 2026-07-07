@@ -1,0 +1,112 @@
+/* Shared styles for Hyderabad Real Estate site */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: #f4f6f8;
+  color: #222;
+  line-height: 1.55;
+}
+header {
+  background: linear-gradient(135deg, #0f172a, #1e3a8a, #2563eb);
+  color: white;
+  padding: 26px 36px;
+}
+header h1 { margin: 0 0 6px; font-size: 26px; }
+header p { margin: 0; opacity: 0.9; font-size: 14px; }
+nav.top {
+  background: #0f172a;
+  padding: 10px 36px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  overflow-x: auto;
+  white-space: nowrap;
+  border-bottom: 3px solid #f59e0b;
+}
+nav.top a {
+  color: #e2e8f0;
+  text-decoration: none;
+  margin-right: 18px;
+  font-size: 13.5px;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+nav.top a:hover { background: #1e3a8a; color: #fbbf24; }
+nav.top a.active { color: #fbbf24; font-weight: 700; }
+main { max-width: 1200px; margin: 0 auto; padding: 26px 20px; }
+section {
+  background: white;
+  padding: 20px 26px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+h2 { color: #1e3a8a; border-bottom: 2px solid #e5e7eb; padding-bottom: 8px; margin-top: 0; }
+h3 { color: #334155; margin-top: 22px; }
+h4 { color: #1e3a8a; margin: 0 0 6px; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+th, td { border: 1px solid #e5e7eb; padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: #f1f5f9; color: #1e3a8a; }
+tr:nth-child(even) td { background: #fafafa; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px; background: #fdfdfd; }
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-right: 4px;
+  margin-bottom: 2px;
+}
+.green  { background: #dcfce7; color: #166534; }
+.yellow { background: #fef9c3; color: #854d0e; }
+.red    { background: #fee2e2; color: #991b1b; }
+.blue   { background: #dbeafe; color: #1e40af; }
+.purple { background: #ede9fe; color: #5b21b6; }
+.callout { padding: 12px 16px; border-radius: 4px; margin: 12px 0; border-left: 4px solid; }
+.callout.info { background: #eff6ff; border-color: #3b82f6; }
+.callout.good { background: #ecfdf5; border-color: #10b981; }
+.callout.warn { background: #fff7ed; border-color: #f97316; }
+.callout.bad  { background: #fef2f2; border-color: #ef4444; }
+.kpi { display: flex; flex-wrap: wrap; gap: 12px; margin: 10px 0; }
+.kpi > div {
+  flex: 1 1 160px;
+  background: #f1f5f9;
+  padding: 10px 12px;
+  border-radius: 6px;
+  text-align: center;
+}
+.kpi span { display: block; font-size: 12px; color: #64748b; }
+.kpi strong { font-size: 17px; color: #1e3a8a; }
+ul.tight li { margin: 3px 0; }
+footer { text-align: center; padding: 20px; color: #64748b; font-size: 13px; }
+code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+.legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  margin: 6px 0 10px;
+}
+.legend span::before {
+  content: "●";
+  display: inline-block;
+  margin-right: 5px;
+  font-size: 18px;
+  vertical-align: middle;
+}
+.legend .lg-blue::before   { color: #2563eb; }
+.legend .lg-green::before  { color: #16a34a; }
+.legend .lg-orange::before { color: #f59e0b; }
+.legend .lg-red::before    { color: #dc2626; }
+.legend .lg-purple::before { color: #7c3aed; }
+#map { height: 560px; width: 100%; border-radius: 8px; border: 1px solid #cbd5e1; background: #e5e7eb; }
+.map-fallback {
+  padding: 12px;
+  background: #fef2f2;
+  border-left: 4px solid #ef4444;
+  margin-top: 10px;
+  display: none;
+}

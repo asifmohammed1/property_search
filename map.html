@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Map — All Shortlisted Areas</title>
+<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+  #map { height: 600px !important; width: 100%; border-radius: 8px; }
+  .legend {
+    background: #fff; padding: 10px 14px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.15);
+    font-size: 13px; line-height: 1.7;
+  }
+  .legend .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+  .banner { padding: 8px 14px; border-radius: 6px; margin: 10px 0; font-size: 13px; display: none; }
+  .banner.warn { background: #fef3c7; color: #92400e; display: block; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🗺️ Map — All Shortlisted Areas</h1>
+  <p>Every area in this research with distance-to-office context</p>
+</header>
+
+<nav class="top">
+  <a href="index.html">🏠 Home</a>
+  <a href="financial.html">💰 Financial</a>
+  <a href="areas-west.html">🌇 West</a>
+  <a href="areas-north.html">🌃 North</a>
+  <a href="areas-east.html">🌆 East</a>
+  <a href="areas-south.html">🌄 South</a>
+  <a href="areas-central.html">🕌 Central / Old City</a>
+  <a href="community.html">👨‍👩‍👧 Community Fit</a>
+  <a href="water.html">💧 Water</a>
+  <a href="population.html">👥 Density &amp; Growth</a>
+  <a href="plots.html">🧱 Plot + House</a>
+  <a href="map.html" class="active">🗺️ Map</a>
+  <a href="plan.html">✅ Plan</a>
+</nav>
+
+<main>
+
+<section>
+  <h2>Interactive map — 34 area pins</h2>
+  <div id="map-status" class="banner"></div>
+  <div id="map"></div>
+
+  <div class="grid" style="margin-top:16px;">
+    <div class="legend">
+      <div><span class="dot" style="background:#16a34a;"></span> <strong>Top pick</strong> — Green City, Bandlaguda Jagir, Waris</div>
+      <div><span class="dot" style="background:#2563eb;"></span> <strong>Good options</strong> — community + budget fit</div>
+      <div><span class="dot" style="background:#f59e0b;"></span> <strong>Consider</strong> — with conditions</div>
+      <div><span class="dot" style="background:#dc2626;"></span> <strong>Skip / too costly</strong></div>
+      <div><span class="dot" style="background:#7c3aed;"></span> <strong>Office locations</strong></div>
+    </div>
+    <div class="legend">
+      <strong>Fallback:</strong> if map doesn't load, open any area in Google Maps:
+      <ul class="tight" style="margin-top:6px;">
+        <li><a href="https://www.google.com/maps/search/Green+City+Balapur+Hyderabad" target="_blank">Green City Balapur</a></li>
+        <li><a href="https://www.google.com/maps/search/Bandlaguda+Jagir+Hyderabad" target="_blank">Bandlaguda Jagir</a></li>
+        <li><a href="https://www.google.com/maps/search/Parvatapur+Hyderabad" target="_blank">Parvatapur Uppal</a></li>
+        <li><a href="https://www.google.com/maps/search/Toli+Chowki+Hyderabad" target="_blank">Toli Chowki</a></li>
+        <li><a href="https://www.google.com/maps/search/Attapur+Hyderabad" target="_blank">Attapur</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Distance table (from your office)</h2>
+  <table>
+    <thead><tr><th>Area</th><th>To Pocharam (Infosys)</th><th>To Nanakramguda (FD)</th><th>To Airport</th></tr></thead>
+    <tbody>
+      <tr><td>Green City / Waris</td><td>55–65 min</td><td>25–35 min</td><td>25 min</td></tr>
+      <tr><td>Bandlaguda Jagir</td><td>60–75 min</td><td>25 min</td><td>25 min</td></tr>
+      <tr><td>Parvatapur (Uppal)</td><td>10–15 min</td><td>55–70 min</td><td>60 min</td></tr>
+      <tr><td>Peerzadiguda</td><td>15 min</td><td>55 min</td><td>60 min</td></tr>
+      <tr><td>Malkajgiri</td><td>20 min</td><td>50 min</td><td>50 min</td></tr>
+      <tr><td>Attapur</td><td>50 min</td><td>25 min</td><td>30 min</td></tr>
+      <tr><td>Toli Chowki</td><td>50 min</td><td>25 min</td><td>30 min</td></tr>
+      <tr><td>Nagole / LB Nagar</td><td>25 min</td><td>45 min metro</td><td>45 min</td></tr>
+    </tbody>
+  </table>
+</section>
+
+</main>
+
+<footer>Map • Tiles from OpenStreetMap • Leaflet via jsDelivr CDN</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+window.addEventListener('load', function () {
+  var statusEl = document.getElementById('map-status');
+  try {
+    var map = L.map('map').setView([17.3850, 78.4867], 11);
+    var tileErrors = 0;
+    var tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '© OpenStreetMap contributors'
+    });
+    tiles.on('tileerror', function () {
+      tileErrors++;
+      if (tileErrors > 3) {
+        statusEl.className = 'banner warn';
+        statusEl.textContent = '⚠️ Map tiles failed to load. Use the Google Maps quick-links on the right.';
+      }
+    });
+    tiles.addTo(map);
+
+    var pins = [
+      // Top picks — green
+      { lat: 17.3145, lng: 78.4985, color: '#16a34a', title: '🥇 Green City (Balapur belt)' },
+      { lat: 17.3110, lng: 78.5040, color: '#16a34a', title: '🥇 New Green City' },
+      { lat: 17.3220, lng: 78.5110, color: '#16a34a', title: '🥇 Waris Colony' },
+      { lat: 17.3300, lng: 78.4520, color: '#16a34a', title: '🥇 Bandlaguda Jagir main' },
+
+      // Good options — blue
+      { lat: 17.3750, lng: 78.4030, color: '#2563eb', title: 'Attapur' },
+      { lat: 17.3960, lng: 78.4020, color: '#2563eb', title: 'Rajendranagar' },
+      { lat: 17.3960, lng: 78.4260, color: '#2563eb', title: 'Toli Chowki' },
+      { lat: 17.3970, lng: 78.4400, color: '#2563eb', title: 'Mehdipatnam' },
+      { lat: 17.3730, lng: 78.5030, color: '#2563eb', title: 'Malakpet' },
+      { lat: 17.3660, lng: 78.4890, color: '#2563eb', title: 'Santoshnagar' },
+      { lat: 17.4200, lng: 78.5470, color: '#2563eb', title: 'Uppal' },
+      { lat: 17.4160, lng: 78.5560, color: '#2563eb', title: 'Boduppal' },
+      { lat: 17.4090, lng: 78.5390, color: '#2563eb', title: 'Peerzadiguda' },
+      { lat: 17.4130, lng: 78.5470, color: '#2563eb', title: 'Parvatapur' },
+      { lat: 17.4830, lng: 78.5410, color: '#2563eb', title: 'Malkajgiri' },
+      { lat: 17.4980, lng: 78.5450, color: '#2563eb', title: 'Alwal / Sainikpuri' },
+      { lat: 17.4820, lng: 78.5680, color: '#2563eb', title: 'ECIL / Kushaiguda' },
+      { lat: 17.3720, lng: 78.5560, color: '#2563eb', title: 'Nagole' },
+      { lat: 17.3480, lng: 78.5560, color: '#2563eb', title: 'LB Nagar' },
+      { lat: 17.3700, lng: 78.5240, color: '#2563eb', title: 'Dilsukhnagar' },
+      { lat: 17.4055, lng: 78.5350, color: '#2563eb', title: 'Habsiguda' },
+      { lat: 17.3730, lng: 78.4550, color: '#2563eb', title: 'Mailardevpally' },
+      { lat: 17.3630, lng: 78.4590, color: '#2563eb', title: 'Shaheen Nagar' },
+
+      // Consider — yellow
+      { lat: 17.5000, lng: 78.4400, color: '#f59e0b', title: 'Kompally' },
+      { lat: 17.4930, lng: 78.4990, color: '#f59e0b', title: 'Suchitra' },
+      { lat: 17.5850, lng: 78.4820, color: '#f59e0b', title: 'Medchal' },
+      { lat: 17.5330, lng: 78.4000, color: '#f59e0b', title: 'Miyapur' },
+      { lat: 17.4950, lng: 78.3900, color: '#f59e0b', title: 'Bachupally' },
+      { lat: 17.5150, lng: 78.4000, color: '#f59e0b', title: 'Nizampet' },
+      { lat: 17.4300, lng: 78.6100, color: '#f59e0b', title: 'Ghatkesar' },
+
+      // Skip / too costly — red
+      { lat: 17.4650, lng: 78.3540, color: '#dc2626', title: 'Kondapur (over budget)' },
+      { lat: 17.4200, lng: 78.3400, color: '#dc2626', title: 'Kokapet (over budget)' },
+      { lat: 17.4400, lng: 78.3800, color: '#dc2626', title: 'Gachibowli (over budget)' },
+      { lat: 17.3200, lng: 78.5900, color: '#dc2626', title: 'Adibatla (rural)' },
+      { lat: 17.3230, lng: 78.4870, color: '#dc2626', title: 'Balapur old core (SKIP)' },
+
+      // Offices — purple
+      { lat: 17.4220, lng: 78.5910, color: '#7c3aed', title: '💼 Pocharam (Infosys)' },
+      { lat: 17.4200, lng: 78.3390, color: '#7c3aed', title: '💼 Nanakramguda (FD)' },
+      { lat: 17.4520, lng: 78.3810, color: '#7c3aed', title: '💼 Hitech City' }
+    ];
+
+    pins.forEach(function (p) {
+      L.circleMarker([p.lat, p.lng], {
+        radius: 8, fillColor: p.color, color: '#fff', weight: 2,
+        opacity: 1, fillOpacity: 0.85
+      }).bindPopup('<strong>' + p.title + '</strong>').addTo(map);
+    });
+
+    setTimeout(function () { map.invalidateSize(); }, 100);
+    setTimeout(function () { map.invalidateSize(); }, 500);
+    setTimeout(function () { map.invalidateSize(); }, 1500);
+
+  } catch (e) {
+    statusEl.className = 'banner warn';
+    statusEl.textContent = '⚠️ Map failed to load: ' + e.message + '. Use Google Maps quick-links on the right.';
+  }
+});
+</script>
+<script src="chatbot.js"></script>
+</body>
+</html>
